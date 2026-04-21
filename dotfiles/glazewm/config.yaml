@@ -1,0 +1,157 @@
+# GlazeWM config for Samsung Odyssey G9 (5120x1440)
+# Location: %USERPROFILE%\.glzr\glazewm\config.yaml
+
+general:
+  # Start the window manager on boot
+  startup_commands: []
+  # Cursor jumps to the center of focused window
+  cursor_jump:
+    enabled: true
+    trigger: 'monitor_focus'
+  # Whether to show floating windows as always on top
+  show_floating_on_top: true
+  # Focus follows mouse
+  focus_follows_cursor: false
+
+gaps:
+  # Gap between adjacent windows
+  inner_gap: '8px'
+  # Gap between windows and screen edge
+  outer_gap:
+    top: '8px'
+    right: '8px'
+    bottom: '8px'
+    left: '8px'
+
+# Tokyo Night Storm color accents for window borders
+window_effects:
+  focused_window:
+    border:
+      enabled: true
+      color: '#7aa2f7'
+  other_windows:
+    border:
+      enabled: true
+      color: '#414868'
+
+# Workspaces — 1-5 for different contexts
+workspaces:
+  - name: '1'
+    display_name: '1: code'
+  - name: '2'
+    display_name: '2: web'
+  - name: '3'
+    display_name: '3: chat'
+  - name: '4'
+    display_name: '4: media'
+  - name: '5'
+    display_name: '5: misc'
+
+# Window rules: assign apps to specific positions
+window_rules:
+  # Cursor → top-left region
+  - match:
+      - window_process: { equals: 'Cursor' }
+    commands: ['move --workspace 1']
+
+  # WezTerm → center
+  - match:
+      - window_process: { equals: 'wezterm-gui' }
+    commands: ['move --workspace 1']
+
+  # Dia browser → right
+  - match:
+      - window_process: { equals: 'Dia' }
+    commands: ['move --workspace 1']
+
+  # Floating by default for utility apps
+  - match:
+      - window_title: { regex: '.*Task Manager.*' }
+      - window_title: { regex: '.*Settings.*' }
+    commands: ['set-floating']
+
+# Keybindings (i3-style, Alt as mod key)
+keybindings:
+  # Shift focus between windows
+  - commands: ['focus --direction left']
+    bindings: ['alt+h', 'alt+left']
+  - commands: ['focus --direction right']
+    bindings: ['alt+l', 'alt+right']
+  - commands: ['focus --direction up']
+    bindings: ['alt+k', 'alt+up']
+  - commands: ['focus --direction down']
+    bindings: ['alt+j', 'alt+down']
+
+  # Move focused window
+  - commands: ['move --direction left']
+    bindings: ['alt+shift+h', 'alt+shift+left']
+  - commands: ['move --direction right']
+    bindings: ['alt+shift+l', 'alt+shift+right']
+  - commands: ['move --direction up']
+    bindings: ['alt+shift+k', 'alt+shift+up']
+  - commands: ['move --direction down']
+    bindings: ['alt+shift+j', 'alt+shift+down']
+
+  # Resize focused window
+  - commands: ['resize --width -2%']
+    binding: 'alt+u'
+  - commands: ['resize --width +2%']
+    binding: 'alt+i'
+  - commands: ['resize --height +2%']
+    binding: 'alt+o'
+  - commands: ['resize --height -2%']
+    binding: 'alt+p'
+
+  # Switch to workspace
+  - commands: ['focus --workspace 1']
+    binding: 'alt+1'
+  - commands: ['focus --workspace 2']
+    binding: 'alt+2'
+  - commands: ['focus --workspace 3']
+    binding: 'alt+3'
+  - commands: ['focus --workspace 4']
+    binding: 'alt+4'
+  - commands: ['focus --workspace 5']
+    binding: 'alt+5'
+
+  # Move window to workspace
+  - commands: ['move --workspace 1', 'focus --workspace 1']
+    binding: 'alt+shift+1'
+  - commands: ['move --workspace 2', 'focus --workspace 2']
+    binding: 'alt+shift+2'
+  - commands: ['move --workspace 3', 'focus --workspace 3']
+    binding: 'alt+shift+3'
+  - commands: ['move --workspace 4', 'focus --workspace 4']
+    binding: 'alt+shift+4'
+  - commands: ['move --workspace 5', 'focus --workspace 5']
+    binding: 'alt+shift+5'
+
+  # Change tiling direction (for stacking vs side-by-side)
+  - commands: ['toggle-tiling-direction']
+    binding: 'alt+v'
+
+  # Toggle floating
+  - commands: ['toggle-floating --centered']
+    binding: 'alt+shift+space'
+
+  # Toggle fullscreen
+  - commands: ['toggle-fullscreen']
+    binding: 'alt+f'
+
+  # Close focused window
+  - commands: ['close']
+    binding: 'alt+shift+q'
+
+  # Reload config
+  - commands: ['wm-reload-config']
+    binding: 'alt+shift+r'
+
+  # Exit WM
+  - commands: ['wm-exit']
+    binding: 'alt+shift+e'
+
+  # Launch apps
+  - commands: ['shell-exec wezterm']
+    binding: 'alt+enter'
+  - commands: ['shell-exec explorer.exe']
+    binding: 'alt+e'

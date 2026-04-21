@@ -1,0 +1,82 @@
+# Tokyo Night Storm theme for btop
+# Location: ~/.config/btop/themes/tokyo-night-storm.theme
+
+# Main bg
+theme[main_bg]="#24283b"
+theme[main_fg]="#c0caf5"
+
+# Title color for boxes
+theme[title]="#c0caf5"
+
+# Highlight color for keyboard shortcuts
+theme[hi_fg]="#7aa2f7"
+
+# Background color of selected item in processes box
+theme[selected_bg]="#414868"
+theme[selected_fg]="#7aa2f7"
+
+# Inactive/disabled color
+theme[inactive_fg]="#565f89"
+
+# Text color for values of graph and bar
+theme[graph_text]="#c0caf5"
+
+# Meter box outline
+theme[meter_bg]="#414868"
+
+# Background color of the percentage boxes
+theme[proc_misc]="#9ece6a"
+
+# CPU Box outline
+theme[cpu_box]="#565f89"
+theme[mem_box]="#565f89"
+theme[net_box]="#565f89"
+theme[proc_box]="#565f89"
+
+# Box divider
+theme[div_line]="#414868"
+
+# Temperature graph colors
+theme[temp_start]="#9ece6a"
+theme[temp_mid]="#e0af68"
+theme[temp_end]="#f7768e"
+
+# CPU graph colors
+theme[cpu_start]="#7aa2f7"
+theme[cpu_mid]="#bb9af7"
+theme[cpu_end]="#f7768e"
+
+# Mem/Disk free meter
+theme[free_start]="#9ece6a"
+theme[free_mid]="#7aa2f7"
+theme[free_end]="#7aa2f7"
+
+# Mem/Disk cached meter
+theme[cached_start]="#7dcfff"
+theme[cached_mid]="#7aa2f7"
+theme[cached_end]="#bb9af7"
+
+# Mem/Disk available meter
+theme[available_start]="#e0af68"
+theme[available_mid]="#ff9e64"
+theme[available_end]="#f7768e"
+
+# Mem/Disk used meter
+theme[used_start]="#bb9af7"
+theme[used_mid]="#7aa2f7"
+theme[used_end]="#7dcfff"
+
+# Download graph colors
+theme[download_start]="#7dcfff"
+theme[download_mid]="#7aa2f7"
+theme[download_end]="#bb9af7"
+
+# Upload graph colors
+theme[upload_start]="#9ece6a"
+theme[upload_mid]="#e0af68"
+theme[upload_end]="#ff9e64"
+
+# Process box color gradient for threads, usernames, and trees
+theme[process_start]="#7aa2f7"
+theme[process_mid]="#bb9af7"
+theme[process_end]="#f7768e"
